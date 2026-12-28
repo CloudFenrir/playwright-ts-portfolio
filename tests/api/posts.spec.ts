@@ -45,7 +45,7 @@ test('POST /posts', async ({ request }) => {
 
 })
 
-test('POST /posts/9999', async ({ request }) => {
+test('GET /posts/9999', async ({ request }) => {
     const response = await request.get('posts/9999');
 
     // negative validations
