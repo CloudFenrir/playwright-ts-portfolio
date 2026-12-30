@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
@@ -15,6 +17,7 @@
     "@types/node": "^26.6.5",
     "eslint": "^10.13.0",
     "eslint-plugin-playwright": "^2.12.1",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.1"
   }
