@@ -15,8 +15,8 @@ test.describe('Inventory tests', () => {
 
         await inventoryPage.removeFromCart(product);
         await expect(inventoryPage.cartBadge).toBeHidden();
-        await expect(inventoryPage.productButton(product)).toHaveText('Wrong text');
-    })
+        await expect(inventoryPage.productButton(product)).toHaveText('Add to cart');
+    });
 
     test('Validate sort is working correctly', async ({ inventoryPage }) => {
         const names = await inventoryPage.getProductNames();
@@ -26,19 +26,15 @@ test.describe('Inventory tests', () => {
 
         await expect(inventoryPage.productNames).toHaveText(expected);
 
-    })
+    });
 
-    test('Sorting prices from lower to higher', async ({ inventoryPage }) => {
+    test('sorts products by price from low to high', async ({ inventoryPage }) => {
+        const prices = await inventoryPage.getProductPrices();
+        const expected = [...prices].sort((a, b) => a - b);
+
         await inventoryPage.sortBy('Price (low to high)');
 
-        await expect.poll(async () => {
-        const prices = await inventoryPage.getProductPrices();
-        return [...prices].sort((a, b) => a - b).join() === prices.join();
-    }, { message: 'Prices should be sorted from low to high' }).toBe(true);
-
-
-        const prices = await inventoryPage.getProductPrices();
-        expect(prices).toEqual([...prices].sort((a, b) => a - b));
-    })
+        await expect.poll(() => inventoryPage.getProductPrices()).toEqual(expected);
+    });
 
 });
