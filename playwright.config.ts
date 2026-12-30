@@ -38,12 +38,20 @@ export default defineConfig({
   projects: [
     { name: 'setup', testMatch: /.*\.setup\.ts/ },
     {
+      name: 'api',
+      testMatch: '**/api/**/*.spec.ts',
+      use: {
+        baseURL: 'https://jsonplaceholder.typicode.com',
+      },
+    },
+    {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
         storageState: 'playwright/.auth/user.json',
       },
       dependencies: ['setup'],
+      testIgnore: '**/api/**/*.spec.ts',
     },
 
     {
@@ -53,6 +61,7 @@ export default defineConfig({
         storageState: 'playwright/.auth/user.json',
       },
       dependencies: ['setup'],
+      testIgnore: '**/api/**/*.spec.ts',
     },
 
     {
@@ -62,6 +71,7 @@ export default defineConfig({
         storageState: 'playwright/.auth/user.json',
       },
       dependencies: ['setup'],
+      testIgnore: '**/api/**/*.spec.ts',
     },
 
     /* Test against mobile viewports. */
