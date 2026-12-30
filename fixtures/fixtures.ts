@@ -15,10 +15,10 @@ export const test = base.extend<MyFixtures>({
     await use(loginPage);
   },
 
-  inventoryPage: async ({ loginPage, page }, use) => {
-    await loginPage.login('standard_user', 'secret_sauce');
-    const inventoryPage = new InventoryPage(page);
+  inventoryPage: async ({ page }, use) => {
+    await page.goto('/inventory.html');
     await expect(page).toHaveURL(/inventory/);
+    const inventoryPage = new InventoryPage(page);
     await expect(inventoryPage.inventoryItems.first()).toBeVisible();
     await use(inventoryPage);
   },
